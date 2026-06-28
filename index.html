@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://cdnjs.cloudflare.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; connect-src 'self' http://localhost:* http://127.0.0.1:* https://openrouter.ai https://api.openai.com https://*.openai.azure.com https://api.anthropic.com https://generativelanguage.googleapis.com https://*.aiplatform.googleapis.com https://api.groq.com https://api.mistral.ai https://api.cohere.com https://api.together.xyz https://api.fireworks.ai https://api.perplexity.ai https://api.deepseek.com https://api.x.ai https://api.ai21.com https://integrate.api.nvidia.com https://api.cerebras.ai https://api.sambanova.ai https://api.replicate.com https://api-inference.huggingface.co https://*.amazonaws.com https://api.endpoints.anyscale.com https://*.lepton.run https://text.octoai.run;"
+    >
+    <title>TestGen AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegación principal">
+        <div class="brand">
+          <div class="brand__mark">T</div>
+          <div>
+            <strong>TestGen AI</strong>
+            <span>Exámenes desde tus apuntes</span>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav__item is-active" data-view="dashboard" type="button">
+            <span>⌂</span> Dashboard
+          </button>
+          <button class="nav__item" data-view="projects" type="button">
+            <span>▣</span> Proyectos
+          </button>
+        </nav>
+
+        <section class="sidebar__section">
+          <div class="sidebar__title">Proyectos</div>
+          <div class="project-list" id="projectList"></div>
+          <button class="button button--ghost button--full" id="newProjectBtn" type="button">+ Nuevo proyecto</button>
+        </section>
+
+        <nav class="nav nav--secondary">
+          <button class="nav__item" data-view="settings" type="button">
+            <span>⚙</span> Configuración IA
+          </button>
+        </nav>
+
+        <div class="ai-status">
+          <span class="status-dot"></span>
+          <div>
+            <strong id="activeModelLabel">Llama 3 local</strong>
+            <span id="activeModeLabel">IA local activa</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="viewEyebrow">Panel general</p>
+            <h1 id="viewTitle">Dashboard</h1>
+          </div>
+        </header>
+
+        <section class="view is-visible" id="dashboardView"></section>
+        <section class="view" id="projectsView"></section>
+        <section class="view" id="settingsView"></section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal__close" id="modalCloseBtn" type="button" aria-label="Cerrar">×</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
